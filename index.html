@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Book</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./style.css">
+    
+</head>
+<body onload="fetchContacts()">
+
+    <nav class="navbar navbar-dark bg-dark p-3">
+        <div class="container-fluid">
+            <h4 class="text-white mb-0">📱 Contact Book</h4>
+            <button class="btn btn-primary" onclick="addContact()">+ Add</button>
+        </div>
+    </nav>
+
+    
+   
+    <div class="container mt-4">
+        <div class="d-flex justify-content-end mb-3">
+            <button id="refresh" class="btn btn-outline-dark">Refresh</button>
+        </div>
+
+        <div id="table" class="row g-3">
+            <p>Contacts loading...</p>
+        </div>
+    </div>
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./config.js"></script>
+    <script>
+
+
+
+
+        document.getElementById("refresh").addEventListener('click', fetchContacts );
+        function fetchContacts(){
+            fetch(rootPath + "controller/get-contacts/")
+            .then(function(response){
+                return response.json();
+            })
+            .then(function(data){
+                displayOutput(data);
+            })
+        }
+
+        function displayOutput(data){
+           let output = "";
+            
+            for(a in data){
+                output +=`
+                 <div class="col-md-4">
+                    <div class="card p-3 shadow-sm"
+                       onclick="editContact(${data[a].id})"
+                       style="cursor:pointer;">
+
+                      <div class="d-flex align-items-center gap-3">
+
+                          <img src="${rootPath}controller/uploads/${data[a].avatar}"
+                               width="50" height="50"
+                               style="border-radius:50%; object-fit:cover;">
+
+                          <div>
+                              <h5 class="mb-0">${data[a].firstname} ${data[a].lastname}</h5>
+                              <small style="color:#94a3b8;">Click to edit</small>
+                         </div>
+
+                     </div>
+
+                   </div>
+                 </div>
+                `;
+            }
+            document.getElementById("table").innerHTML = output;
+        }
+
+        function addContact(){
+            window.open("add-contact.html", "_self");
+        }
+
+        function editContact(id){
+            window.open("edit-contact.html?id=" + id, "_self");
+        }
+
+    </script>
+</body>
+</html>

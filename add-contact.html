@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark p-3">
+        <div class="container-fluid">
+            <h4 class="text-whie mb-0">📱 Contact Book</h4>
+            <button class="btn btn-primary" onclick="homeLink()">Home</button>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="card p-4">
+
+            <h5 class="mb-4">Add New Contact</h5>
+
+            <form id="editForm">
+
+            <div class="mb-3">
+                <label class="form-label">First name</label>
+                <input type="text" class="form-control" name="firstname" id="firstname" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Last name</label>
+                <input type="text" class="form-control" name="lastname" id="lastname" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mobile</label>
+                <input type="text" class="form-control" name="mobile" id="mobile">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" class="form-control" name="email" id="email">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Avatar</label>
+                <input type="file" class="form-control" name="avatar" id="avatar">
+            </div>
+
+            <button type="submit" id="submitForm" class="btn btn-primary w-100">
+                Add Contact
+            </button>
+
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./config.js"></script>
+    <script>
+
+        document.getElementById("editForm").addEventListener('submit', submitForm);
+
+
+
+
+        function submitForm(e){
+            e.preventDefault();
+
+            const form = new FormData(document.querySelector('#editForm'));
+            form.append('apiKey', apiKey);
+
+            fetch(rootPath + 'controller/insert-contact/', {
+                method: 'POST',
+                headers: {'Accept': 'application/json, *.*'},
+                body: form
+            })
+            .then(function(response){
+                return response.text();
+            })
+            .then(function(data){
+                if(data=="1"){
+                    alert("Contact added.");
+                    homeLink();
+                }else{
+                    alert(data);
+                    homeLink();
+                }
+            })
+        }
+
+        function homeLink(){
+            window.open("index.html", "_self");
+        }
+
+
+
+    </script>
+    
+</body>
+</html>
